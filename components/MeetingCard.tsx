@@ -1,6 +1,7 @@
 
 import Link from "next/link";
 import type { SacramentMeeting } from "@/lib/types";
+import { deleteMeeting } from "@/lib/actions";
 
 interface MeetingCardProps {
   meeting: SacramentMeeting;
@@ -47,13 +48,39 @@ export default function MeetingCard({ meeting }: MeetingCardProps) {
         <p>Conducting: {meeting.conducting}</p>
       </div>
 
-      <Link
-        href={`/meetings/${meeting.id}`}
-        aria-label={`View meeting programme for ${formattedDate}`}
-        className="mt-4 inline-flex h-9 w-fit items-center rounded-lg bg-blue-600 px-4 text-sm font-semibold text-white transition hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
-      >
-        View Meeting
-      </Link>
+      <div className="mt-4 flex flex-wrap items-center gap-3">
+        <Link
+          href={`/meetings/${meeting.id}`}
+          aria-label={`View meeting programme for ${formattedDate}`}
+          className="inline-flex h-9 items-center rounded-lg bg-blue-600 px-4 text-sm font-semibold text-white transition hover:bg-blue-700"
+        >
+          View Meeting
+        </Link>
+
+        <Link
+          href={`/meetings/${meeting.id}/edit`}
+          aria-label={`Edit meeting programme for ${formattedDate}`}
+          className="inline-flex h-9 items-center rounded-lg border border-blue-600 px-4 text-sm font-semibold text-blue-600 transition hover:bg-blue-50"
+        >
+          Edit Meeting
+        </Link>
+
+        <form action={deleteMeeting}>
+          <input
+            type="hidden"
+            name="id"
+            value={meeting.id}
+          />
+
+          <button
+            type="submit"
+            aria-label={`Delete meeting programme for ${formattedDate}`}
+            className="inline-flex h-9 items-center rounded-lg border border-red-600 px-4 text-sm font-semibold text-red-600 transition hover:bg-red-50"
+          >
+            Delete Meeting
+          </button>
+        </form>
+      </div>
     </article>
   );
 }
