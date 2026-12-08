@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { connection } from "next/server";
 import NavLinks from "./NavLinks";
+import SignOutButton from "./SignOutButton";
 
 async function CurrentDate() {
   await connection();
@@ -34,23 +35,33 @@ export default function Header() {
           </Link>
 
           <p className="text-sm font-medium text-gray-700">
-           Ward 10
+            Ward 10
           </p>
 
-          <Suspense fallback={<p className="text-xs text-gray-500">Loading date...</p>}>
+          <Suspense
+            fallback={
+              <p className="text-xs text-gray-500">
+                Loading date...
+              </p>
+            }
+          >
             <CurrentDate />
           </Suspense>
         </div>
 
-        <Suspense
-          fallback={
-            <nav aria-label="Main navigation" className="flex gap-5">
-              <Link href="/meetings">Meetings</Link>
-            </nav>
-          }
-        >
-          <NavLinks />
-        </Suspense>
+        <div className="flex flex-wrap items-center gap-4">
+          <Suspense
+            fallback={
+              <nav aria-label="Main navigation" className="flex gap-5">
+                <Link href="/meetings">Meetings</Link>
+              </nav>
+            }
+          >
+            <NavLinks />
+          </Suspense>
+
+          <SignOutButton />
+        </div>
       </div>
     </header>
   );

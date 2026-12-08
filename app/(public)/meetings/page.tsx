@@ -1,9 +1,16 @@
 
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getMeetings, getMeetingsTotalPages } from '@/lib/meetings-db';
 import { MeetingSearch } from '@/components/MeetingSearch';
 import MeetingCard from '@/components/MeetingCard';
 import { Pagination } from '@/components/Pagination';
+
+export const metadata: Metadata = {
+  title: 'Sacrament Meetings',
+  description:
+    'Browse, search, and explore sacrament meeting programmes for your ward.',
+};
 
 export default async function MeetingsPage(props: {
   searchParams?: Promise<{ query?: string; page?: string }>;
